@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <title>埃及金字塔：墓穴謎團</title>
 <meta name="description" content="牆上所有的名字都被鑿空了。你在黑暗裡醒來，手邊只有一支火把。">
 <meta property="og:type" content="website">
@@ -18,11 +18,11 @@
 <link rel="preload" href="tex/eg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Eg;src:url(tex/eg.woff2)}@font-face{font-family:EgF;src:url(tex/sil.woff2)}
-@font-face{font-family:Cactus;src:url(tex/cactus.woff2?v=5);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2?v=5);font-display:swap}
+@font-face{font-family:Cactus;src:url(tex/cactus.woff2?v=6);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2?v=6);font-display:swap}
 :root{--au:#d8b673;--ink:#2b2a33}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;touch-action:none}#sheet,#end{touch-action:pan-y}
 body{margin:0;background:#050506;color:#e9dcc0;font:18px/1.8 Cactus,"Noto Serif TC","Songti TC",serif;color-scheme:dark;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0}
 button:focus-visible{outline:1px solid var(--au);outline-offset:4px}
@@ -39,12 +39,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline
 #sub{position:fixed;left:0;right:0;bottom:0;padding:80px 26px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;background:linear-gradient(#0000,#030203d0 66%);opacity:0;transition:opacity .7s;z-index:2}
 #sub.on{opacity:1}#sub p{margin:0 auto;max-width:24em;letter-spacing:.04em;text-shadow:0 1px 3px #000,0 0 14px #000}
 #joy{position:fixed;left:22px;bottom:122px;width:112px;height:112px;border-radius:50%;touch-action:none;z-index:3;border:1px solid #d8b67366;background:radial-gradient(circle,#0000 56%,#08060466 57%);box-shadow:inset 0 0 0 7px #0000,inset 0 0 0 8px #d8b67330}
-#joy i{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;color:#e6c586;background:radial-gradient(circle at 38% 30%,#4a3a26,#17110b 72%);box-shadow:0 0 0 1px #d8b67388,0 6px 14px #000b}
+#joy i{position:absolute;left:25px;top:25px;width:60px;height:60px;background:url(tex/knob.webp?v=6) center/contain no-repeat;filter:drop-shadow(0 5px 6px #000c)}
 #ch{position:fixed;left:16px;right:16px;bottom:112px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;z-index:4}
 body:has(#ch button) #joy,body:has(#ch button) #bkw{visibility:hidden}#ch{bottom:176px}body:has(#top[hidden]) #ch{bottom:78px}
 #bkw{position:fixed;left:10px;bottom:118px;z-index:3;min-height:46px;padding:0 24px;font-size:16px}
 /* 筆記本：皮面、疊起來的內頁、鋼筆字 */
-#pap{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:#030203c4;z-index:6;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#pap{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;place-items:center;padding:12px;background:#030203c4;z-index:6;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 #pap.on{opacity:1;visibility:visible}
 #lea{width:min(100%,520px);padding:12px 14px 14px 12px;border-radius:5px 9px 9px 5px;background:linear-gradient(90deg,#0008,#0000 5%),url(tex/leather.jpg) center/380px;box-shadow:0 28px 60px #000,inset 0 1px 1px #ffdcae38,inset 0 0 0 5px #0000,inset 0 0 0 6px #e0b98a22}
 #pap.on #lea{animation:un .55s cubic-bezier(.2,.8,.3,1)}@keyframes un{from{transform:translateY(34px) scale(.97);opacity:0}}
@@ -63,7 +63,7 @@ body:has(#ch button) #joy,body:has(#ch button) #bkw{visibility:hidden}#ch{bottom
 .mm{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;max-width:270px;margin:0 auto 16px;background:#6d5a4466;border:1px solid #6d5a44}.mm span{aspect-ratio:1;display:grid;place-items:center;background:#e9dfc6;font-size:24px;line-height:1;color:#5b2317}.mm .eg{font-size:28px;color:#2b2a33}.mm .S{background:#d9c0a8}
 summary{cursor:pointer;min-height:36px}
 #load{position:fixed;inset:0;background:#050506;display:grid;place-items:center;text-align:center;z-index:9;transition:opacity 2s;letter-spacing:.2em;color:var(--au);font-size:16px}
-#load i{display:block;width:150px;height:1px;background:#d8b67330;margin:18px auto}#load b{display:block;height:100%;width:3%;background:var(--au);transition:width .3s}
+#load img{display:block;width:min(72vw,320px);height:auto;margin:0 auto 26px;filter:drop-shadow(0 14px 22px #000)}#load i{display:block;width:150px;height:1px;background:#d8b67330;margin:18px auto}#load b{display:block;height:100%;width:3%;background:var(--au);transition:width .3s}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity 1.8s,background 1.8s}
 #end{position:fixed;inset:0;z-index:7;display:none;place-items:center;overflow:auto;padding:30px 26px;text-align:center}
 #end h1{font-weight:400;font-size:clamp(30px,8.6vw,46px);line-height:1.2;letter-spacing:.16em;text-indent:.16em;margin:0 0 20px}#end p{max-width:23em;margin:0 auto 14px}#end .eg{display:block;font-size:54px;line-height:1.25;margin-bottom:20px}#end .tx{margin-top:16px}
@@ -74,16 +74,16 @@ summary{cursor:pointer;min-height:36px}
 <canvas id="c" tabindex="0" aria-label="墓穴場景"></canvas>
 <div id="top" hidden><button class="ic" id="bk"><i class="eg">𓏞</i><span>筆記</span></button><button class="ic" id="hn"><i class="eg">𓂀</i><span>提示</span></button><button class="ic" id="sd"><i class="eg">𓏣</i><span>靜音</span></button></div>
 <div id="sub" role="status"><p></p></div>
-<div id="joy" hidden><i class="eg">𓆣</i></div>
+<div id="joy" hidden><i></i></div>
 <button class="tx" id="bkw" hidden>退後</button>
 <div id="ch"></div>
 <div id="fade"></div>
 <div id="pap"><div id="lea"><div id="sheet"></div></div></div>
 <div id="end"></div>
-<div id="load"><div><span id="lt">正在撥開沙子</span><i><b></b></i></div></div>
-<script src="three.min.js?v=5"></script>
-<script src="stone.js?v=5"></script>
-<script src="story.js?v=5"></script>
-<script src="game.js?v=5"></script>
+<div id="load"><div><img src="tex/scarab.webp?v=6" alt="" width="300" height="222"><span id="lt">正在撥開沙子</span><i><b></b></i></div></div>
+<script src="three.min.js?v=6"></script>
+<script src="stone.js?v=6"></script>
+<script src="story.js?v=6"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>
