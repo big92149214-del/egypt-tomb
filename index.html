@@ -18,7 +18,7 @@
 <link rel="preload" href="tex/eg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Eg;src:url(tex/eg.woff2)}@font-face{font-family:EgF;src:url(tex/sil.woff2)}
-@font-face{font-family:Cactus;src:url(tex/cactus.woff2);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2);font-display:swap}
+@font-face{font-family:Cactus;src:url(tex/cactus.woff2?v=4);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2?v=4);font-display:swap}
 :root{--au:#d8b673;--ink:#2b2a33}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -48,14 +48,17 @@ body:has(#ch button) #joy,body:has(#ch button) #bkw{visibility:hidden}#ch{bottom
 #pap.on{opacity:1;visibility:visible}
 #lea{width:min(100%,520px);padding:12px 14px 14px 12px;border-radius:5px 9px 9px 5px;background:linear-gradient(90deg,#0008,#0000 5%),url(tex/leather.jpg) center/380px;box-shadow:0 28px 60px #000,inset 0 1px 1px #ffdcae38,inset 0 0 0 5px #0000,inset 0 0 0 6px #e0b98a22}
 #pap.on #lea{animation:un .55s cubic-bezier(.2,.8,.3,1)}@keyframes un{from{transform:translateY(34px) scale(.97);opacity:0}}
-#sheet{max-height:min(82vh,720px);overflow:auto;color:var(--ink);font:18.5px/32px WenKai,"Kaiti TC",serif;background:url(tex/paper.jpg) center/100% 100%;border-radius:1px 4px 4px 1px;box-shadow:2px 1px 0 #cdbf9f,3px 2px 0 #8d7f63,5px 3px 0 #c4b696,6px 4px 0 #7d7056,0 5px 12px #000a;scrollbar-width:none}
-.pg{padding:20px 24px 0 46px;position:relative;background:linear-gradient(90deg,#0000 33px,#a8453a66 33px 34px,#0000 34px)}
+#sheet{max-height:min(82vh,720px);overflow:auto;color:var(--ink);font:18.5px/32px WenKai,"Kaiti TC",serif;background:linear-gradient(90deg,#0000 33px,#a8453a66 33px 34px,#0000 34px),url(tex/paper.jpg) center top/cover;border-radius:1px 4px 4px 1px;box-shadow:2px 1px 0 #cdbf9f,3px 2px 0 #8d7f63,5px 3px 0 #c4b696,6px 4px 0 #7d7056,0 5px 12px #000a;scrollbar-width:none}
+.pg{padding:20px 24px 0 46px;position:relative}
 .pg p{margin:0 0 16px}.pg b{font-weight:400;background:linear-gradient(#0000 86%,#a8453ab0 86% 91%,#0000 91%)}
 .hd{display:flex;justify-content:space-between;margin:0 0 20px;padding-bottom:5px;border-bottom:1px solid #6d5a4480;font:14px/1.6 Cactus,serif;letter-spacing:.14em;color:#6b523a}
 .pg h2{margin:0 0 14px;font:400 23px/1.4 Cactus,serif;color:#5b2317}.pg h3{margin:22px 0 6px;font:400 18px/1.5 Cactus,serif;color:#5b2317}
 .sk{display:flex;justify-content:space-around;align-items:end;margin:6px -6px 0;color:#35343f;opacity:.86}.sk i{font-size:50px;-webkit-text-stroke:.3px}
 #sheet>.tx{margin-bottom:22px}
 .pg .eg{font-size:1.45em;vertical-align:-.12em}.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px 4px;text-align:center;font-size:15px;line-height:1.35}.abc .eg{display:block;font-size:33px;height:42px}
+#sheet>.tx{margin-top:10px}.nav{display:flex;gap:8px;justify-content:space-between;margin:14px 0 0 -6px}.nav .tx{flex:1;margin:0;padding:0 6px;font-size:17px;letter-spacing:.1em;text-indent:.1em}
+.ans>div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-top:1px solid #6d5a4440;line-height:28px;font-size:17px}.ans .eg{font-size:40px;text-align:center;align-self:start;padding-top:4px}.ans div div .eg{font-size:1.4em;padding:0}
+.mm{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;max-width:270px;margin:0 auto 16px;background:#6d5a4466;border:1px solid #6d5a44}.mm span{aspect-ratio:1;display:grid;place-items:center;background:#e9dfc6;font-size:24px;line-height:1;color:#5b2317}.mm .eg{font-size:28px;color:#2b2a33}.mm .S{background:#d9c0a8}
 summary{cursor:pointer;min-height:36px}
 #load{position:fixed;inset:0;background:#050506;display:grid;place-items:center;text-align:center;z-index:9;transition:opacity 2s;letter-spacing:.2em;color:var(--au);font-size:16px}
 #load i{display:block;width:150px;height:1px;background:#d8b67330;margin:18px auto}#load b{display:block;height:100%;width:3%;background:var(--au);transition:width .3s}
@@ -76,9 +79,9 @@ summary{cursor:pointer;min-height:36px}
 <div id="pap"><div id="lea"><div id="sheet"></div></div></div>
 <div id="end"></div>
 <div id="load"><div><span id="lt">正在撥開沙子</span><i><b></b></i></div></div>
-<script src="three.min.js?v=3"></script>
-<script src="stone.js?v=3"></script>
-<script src="story.js?v=3"></script>
-<script src="game.js?v=3"></script>
+<script src="three.min.js?v=4"></script>
+<script src="stone.js?v=4"></script>
+<script src="story.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
