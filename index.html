@@ -18,7 +18,7 @@
 <link rel="preload" href="tex/eg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Eg;src:url(tex/eg.woff2)}@font-face{font-family:EgF;src:url(tex/sil.woff2)}
-@font-face{font-family:Cactus;src:url(tex/cactus.woff2?v=4);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2?v=4);font-display:swap}
+@font-face{font-family:Cactus;src:url(tex/cactus.woff2?v=5);font-display:block}@font-face{font-family:WenKai;src:url(tex/wenkai.woff2?v=5);font-display:swap}
 :root{--au:#d8b673;--ink:#2b2a33}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -57,7 +57,9 @@ body:has(#ch button) #joy,body:has(#ch button) #bkw{visibility:hidden}#ch{bottom
 #sheet>.tx{margin-bottom:22px}
 .pg .eg{font-size:1.45em;vertical-align:-.12em}.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px 4px;text-align:center;font-size:15px;line-height:1.35}.abc .eg{display:block;font-size:33px;height:42px}
 #sheet>.tx{margin-top:10px}.nav{display:flex;gap:8px;justify-content:space-between;margin:14px 0 0 -6px}.nav .tx{flex:1;margin:0;padding:0 6px;font-size:17px;letter-spacing:.1em;text-indent:.1em}
-.ans>div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-top:1px solid #6d5a4440;line-height:28px;font-size:17px}.ans .eg{font-size:40px;text-align:center;align-self:start;padding-top:4px}.ans div div .eg{font-size:1.4em;padding:0}
+.ans{margin:0 0 8px;padding:0;list-style:none;counter-reset:n}.ans li{counter-increment:n;position:relative;padding:9px 0 11px 34px;border-top:1px solid #6d5a4440;line-height:29px;font-size:17.5px}.ans li::before{content:counter(n);position:absolute;left:0;top:11px;width:23px;height:23px;border:1px solid #8a3a28;border-radius:50%;color:#8a3a28;text-align:center;font:14px/22px Cactus,serif}.ans strong{font-weight:400;color:#8a3a28}
+.how{margin:0 0 6px}.how>summary{display:block;width:210px;text-align:center;line-height:50px;padding:0;list-style:none;margin:4px auto 10px;min-height:50px}.how>summary::-webkit-details-marker{display:none}.how>summary span:last-child,.how[open]>summary span:first-child{display:none}.how[open]>summary span:last-child{display:inline}
+.res{padding:10px 14px;background:#a8453a14;border:1px solid #a8453a55}
 .mm{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;max-width:270px;margin:0 auto 16px;background:#6d5a4466;border:1px solid #6d5a44}.mm span{aspect-ratio:1;display:grid;place-items:center;background:#e9dfc6;font-size:24px;line-height:1;color:#5b2317}.mm .eg{font-size:28px;color:#2b2a33}.mm .S{background:#d9c0a8}
 summary{cursor:pointer;min-height:36px}
 #load{position:fixed;inset:0;background:#050506;display:grid;place-items:center;text-align:center;z-index:9;transition:opacity 2s;letter-spacing:.2em;color:var(--au);font-size:16px}
@@ -79,9 +81,9 @@ summary{cursor:pointer;min-height:36px}
 <div id="pap"><div id="lea"><div id="sheet"></div></div></div>
 <div id="end"></div>
 <div id="load"><div><span id="lt">正在撥開沙子</span><i><b></b></i></div></div>
-<script src="three.min.js?v=4"></script>
-<script src="stone.js?v=4"></script>
-<script src="story.js?v=4"></script>
-<script src="game.js?v=4"></script>
+<script src="three.min.js?v=5"></script>
+<script src="stone.js?v=5"></script>
+<script src="story.js?v=5"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>

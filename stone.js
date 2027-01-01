@@ -21,7 +21,7 @@ function bake(w,h,draw,o={}){const i=api.n++;if(api.assets)return api.assets[i];
   fit(ch,x0,x1,y0,y1,col,f,mid){S.save();S.font='100px EgF';S.textAlign='center';S.textBaseline='middle';const b=S.measureText(ch);S.restore();const L=b.actualBoundingBoxLeft,R=b.actualBoundingBoxRight,U=b.actualBoundingBoxAscent,V=b.actualBoundingBoxDescent,z=Math.min((x1-x0)/(L+R),(y1-y0)/(U+V)),q=(f?-1:1)*(L-R)/2*z;A.glyph(ch,(x0+x1)/2+q,mid?(y0+y1)/2+(U-V)/2*z:y1-V*z,z*100,col,f)},
   band(y,hh,col){P.fillStyle=col;P.fillRect(0,y,w,hh);J.fillRect(0,y,w,1.2);J.fillRect(0,y+hh-1.2,w,1.2)}};
  if(draw)draw(A);api.cap.push({i,W,H:HH,o:{...o,draw:!!draw},m:cs.map(c=>c.toDataURL('image/png'))});const t=mk(4,4);return{map:t,nm:t,em:o.glow?t:null}}
-async function load(tick){const man=await(await fetch('tex/manifest.json?v=4')).json(),L=s=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>j(new Error(s));m.src=s+'?v=4'}),out=[],big={};
+async function load(tick){const man=await(await fetch('tex/manifest.json?v=5')).json(),L=s=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>j(new Error(s));m.src=s+'?v=5'}),out=[],big={};
  await Promise.all(man.sheets.map(async s=>{big[s]=await L('tex/'+s);tick()}));
  for(const a of man.items){const cut=(s,r)=>{if(!s)return null;if(!r)return big[s];const c=mk(r[2],r[3]);c.getContext('2d').drawImage(big[s],r[0],r[1],r[2],r[3],0,0,r[2],r[3]);return c};out.push({map:cut(a.c,a.r),nm:cut(a.n,a.r),em:cut(a.e,a.r)})}api.assets=out}
 return Object.assign(api,{bake,load})})();
