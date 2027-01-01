@@ -4,4 +4,6 @@
 
 線上玩：https://big92149214-del.github.io/egypt-tomb/
 
-墓主與考古隊皆為虛構。3D 引擎使用 three.js（MIT），聖書體字型為 Noto Sans Egyptian Hieroglyphs（SIL OFL）。
+墓主與考古隊皆為虛構。
+
+使用素材：three.js（MIT）；岩石與木頭掃描材質來自 ambientCG（CC0）；字型 Noto Sans Egyptian Hieroglyphs、Cactus Classical Serif、霞鶩文楷 TC（SIL OFL）。
